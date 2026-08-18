@@ -1,0 +1,4 @@
+# GitHub Pages: do not process this site with Jekyll.
+# Without this file, files whose names start with "_" are omitted.
+include:
+  - ".nojekyll"

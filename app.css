@@ -1,0 +1,179 @@
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0d10;--panel:#16161b;--line:#26262e;--txt:#c9ccd4;--dim:#6b7080}
+body{background:var(--bg);color:var(--txt);font:13px/1.5 -apple-system,BlinkMacSystemFont,
+"Segoe UI",Roboto,sans-serif;padding:0 0 80px}
+header{padding:30px 28px 18px;border-bottom:1px solid var(--line)}
+h1{font-size:19px;font-weight:600;color:#f0f2f6;letter-spacing:-.2px}
+.sub{color:var(--dim);font-size:12px;margin-top:5px}
+.tot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tot b{font-variant-numeric:tabular-nums}
+.tt{background:var(--panel);border:1px solid var(--line);border-radius:7px;
+padding:7px 12px;font-size:12px}
+.tt i{font-style:normal;color:var(--dim)}
+details{margin-top:14px;font-size:12px}
+summary{cursor:pointer;color:var(--dim);user-select:none}
+summary:hover{color:var(--txt)}
+.params{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+gap:4px 20px;color:var(--dim);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.params span{color:#9aa0b0}
+.bar{position:sticky;top:0;z-index:9;background:rgba(13,13,16,.94);
+backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+padding:11px 28px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=search],select{background:var(--panel);border:1px solid var(--line);
+color:var(--txt);border-radius:7px;padding:6px 10px;font-size:12px;font-family:inherit}
+input[type=search]{width:170px}
+input[type=search]:focus,select:focus{outline:none;border-color:#3a3a46}
+.k{display:inline-flex;align-items:center;gap:6px;background:var(--panel);
+border:1px solid var(--line);border-radius:7px;padding:6px 11px;cursor:pointer;
+font-size:12px;user-select:none}
+.k input{accent-color:var(--c);margin:0}
+.k b{color:var(--c);font-variant-numeric:tabular-nums}
+.k.off{opacity:.4}
+.rng{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:12px}
+.rng input{width:110px;accent-color:#8e94a3}
+.rng b{color:var(--txt);font-variant-numeric:tabular-nums;min-width:34px;
+font-family:ui-monospace,Menlo,monospace}
+.shown{margin-left:auto;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+main{padding:0 28px}
+.g{border-bottom:1px solid var(--line);padding:20px 0}
+.gh{display:flex;align-items:baseline;gap:11px;margin-bottom:13px;flex-wrap:wrap}
+.ch{font-size:27px;line-height:1;color:#f0f2f6;min-width:22px}
+.gn{font-size:14px;font-weight:600;color:#e3e6ec}
+.gu,.gf{font-size:11px;color:var(--dim);font-family:ui-monospace,Menlo,monospace}
+.gf{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+.sp{flex:1}
+.pill{font-size:11px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);
+border-radius:20px;padding:2px 9px}
+.gb{display:flex;gap:20px;align-items:flex-start}
+.ovwrap{flex:0 0 auto;position:sticky;top:64px}
+.ov{background:#151519;border:1px solid var(--line);border-radius:9px;display:block}
+.ds{display:flex;gap:12px;flex-wrap:wrap;flex:1}
+.d{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);
+border-radius:9px;padding:11px;width:430px}
+.lens{background:#101014;border:1px solid var(--line);border-radius:7px;
+display:block;flex:0 0 auto}
+.di{min-width:0;display:flex;flex-direction:column;gap:3px;padding-top:2px}
+.dt{font-size:12.5px;font-weight:600}
+.dn{font-size:12px;color:#b6bac4}
+.dd{font-size:11.5px;color:var(--dim)}
+.dc{font-size:11px;color:#4e5260;font-family:ui-monospace,Menlo,monospace;margin-top:auto}
+.hide{display:none!important}
+.empty{padding:60px 28px;color:var(--dim);text-align:center}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:11.5px;color:var(--dim)}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px dashed #30d158;
+vertical-align:middle;margin-right:6px}
+.legend u{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff453a;
+vertical-align:middle;margin-right:6px}
+/* Additions to the report's base styles (cdf/report.py → BASE_CSS).
+   Only what the static report lacks lives here: file upload, settings,
+   the character probe strip and the text export panel. */
+
+body { padding-bottom: 40px; }
+
+/* #drop sets display:flex, which by specificity would beat the browser's
+   built-in rule for the hidden attribute and leave the section visible. */
+[hidden] { display: none !important; }
+
+/* ── Upload screen ────────────────────────────────────────────────────── */
+
+#drop {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 40px;
+}
+#drop .inner {
+  border: 1.5px dashed var(--line); border-radius: 16px; padding: 60px 70px;
+  text-align: center; max-width: 620px; transition: border-color .15s, background .15s;
+}
+body.dragging #drop .inner { border-color: #30d158; background: rgba(48,209,88,.05); }
+#drop h1 { font-size: 22px; margin-bottom: 10px; }
+#drop p { color: var(--dim); font-size: 13px; line-height: 1.7; }
+#drop .pick {
+  margin-top: 22px; display: inline-block; background: #2a6ef5; color: #fff;
+  border: none; border-radius: 8px; padding: 10px 22px; font-size: 13px;
+  font-family: inherit; cursor: pointer;
+}
+#drop .pick:hover { background: #1f5fd8; }
+#drop .err { color: #ff453a; margin-top: 16px; font-size: 12.5px; min-height: 18px; }
+
+/* ── Progress ─────────────────────────────────────────────────────────── */
+
+#busy { padding: 60px 28px; text-align: center; color: var(--dim); }
+#busy .track {
+  height: 4px; background: var(--panel); border-radius: 3px; overflow: hidden;
+  max-width: 460px; margin: 16px auto 0;
+}
+#busy .fill { height: 100%; background: #2a6ef5; width: 0; transition: width .2s; }
+
+/* ── Settings ─────────────────────────────────────────────────────────── */
+
+.setgrid {
+  margin-top: 12px; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px 18px;
+}
+.setgrid label { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--dim); }
+.setgrid input[type=number] {
+  width: 72px; background: var(--panel); border: 1px solid var(--line);
+  color: var(--txt); border-radius: 6px; padding: 5px 8px; font-size: 12px;
+  font-family: ui-monospace, Menlo, monospace;
+}
+.setgrid input[type=number]:focus { outline: none; border-color: #3a3a46; }
+.setrow { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+.btn {
+  background: var(--panel); border: 1px solid var(--line); color: var(--txt);
+  border-radius: 7px; padding: 7px 14px; font-size: 12px; font-family: inherit;
+  cursor: pointer;
+}
+.btn:hover { border-color: #3a3a46; color: #eef0f4; }
+.btn.primary { background: #2a6ef5; border-color: #2a6ef5; color: #fff; }
+.btn.primary:hover { background: #1f5fd8; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* ── Character probe strip ────────────────────────────────────────────── */
+
+.probe { padding: 14px 28px 0; }
+.probe .field { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#chars {
+  flex: 1; min-width: 260px; background: var(--panel); border: 1px solid var(--line);
+  color: var(--txt); border-radius: 7px; padding: 8px 11px; font-size: 14px;
+  font-family: inherit;
+}
+#chars:focus { outline: none; border-color: #3a3a46; }
+.hint { font-size: 11.5px; color: #4e5260; margin-top: 7px; }
+
+.tiles { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 11px; }
+.tile {
+  width: 40px; height: 46px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--panel); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; cursor: pointer; position: relative;
+}
+.tile .c { font-size: 20px; line-height: 1; color: #d6d9e0; }
+.tile.uploaded .c { font-family: "UploadedFont", inherit; }
+.tile .n { font-size: 9px; color: #4e5260; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.tile.bad { border-color: #ff453a; }
+.tile.bad .c { color: #ff8a80; }
+.tile.bad .n { color: #ff453a; }
+.tile.ok { opacity: .5; }
+.tile.absent { opacity: .32; }
+.tile.absent .c { text-decoration: line-through; color: #6b7080; }
+.tile.sel { box-shadow: 0 0 0 2px #2a6ef5; border-color: #2a6ef5; }
+.tile:hover { border-color: #4a4a58; }
+
+.summary { margin-top: 10px; font-size: 12px; color: var(--dim); }
+.summary b { color: #ff8a80; font-variant-numeric: tabular-nums; }
+
+/* ── Text export ──────────────────────────────────────────────────────── */
+
+#exportBox {
+  width: 100%; min-height: 130px; margin-top: 11px; background: #101014;
+  border: 1px solid var(--line); border-radius: 8px; color: #b6bac4;
+  padding: 11px 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; line-height: 1.6; resize: vertical; white-space: pre;
+}
+#exportBox:focus { outline: none; border-color: #3a3a46; }
+.exportbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.exportbar .note { font-size: 11.5px; color: #4e5260; margin-left: auto; }
+.copied { color: #30d158 !important; }
+
+/* Render the glyph's character in the real font, when the browser took it */
+body.hasfont .ch { font-family: "UploadedFont", inherit; }

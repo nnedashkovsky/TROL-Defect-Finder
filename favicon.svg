@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#0d0d10"/>
+  <!-- the stroke edge, with the step the tool looks for -->
+  <path d="M18 52 V34 H30 V12" fill="none" stroke="#7c8190" stroke-width="5"
+        stroke-linecap="square"/>
+  <!-- the line it should have followed, and the node that strayed -->
+  <path d="M18 52 V12" fill="none" stroke="#30d158" stroke-width="2.5"
+        stroke-dasharray="5 4" stroke-linecap="round"/>
+  <circle cx="30" cy="34" r="6" fill="#ff453a"/>
+</svg>
